@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { studentAPI } from '../services/api';
 import toast from 'react-hot-toast';
 
-const BACKEND_URL = 'https://student-ms-backend-48qr.onrender.com';
 
 const StudentForm = () => {
   const { id } = useParams();
@@ -38,7 +37,7 @@ const StudentForm = () => {
         course: student.course,
       });
       if (student.profilePicture) {
-        setPreview(`${BACKEND_URL}/uploads/${student.profilePicture}`);
+        setPreview(student.profilePicture);
       }
     } catch (error) {
       toast.error('Failed to load student data');
